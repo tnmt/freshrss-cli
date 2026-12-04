@@ -24,7 +24,7 @@ jobs:
             echo "tag $GITHUB_REF_NAME does not match package.json version v$version" >&2
             exit 1
           fi
-      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - run: nix develop --command bun install --frozen-lockfile
       - run: nix develop --command bun run typecheck
       - run: nix develop --command bun run build:all
